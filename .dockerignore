@@ -1,0 +1,15 @@
+﻿.venv/
+venv/
+**/node_modules/
+.git/
+.github/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.keras_home/
+.mpl_home/
+.env
+.env.*
+!.env.example
+*.pyc
+.DS_Store
