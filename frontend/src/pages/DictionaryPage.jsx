@@ -8,7 +8,7 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
-import { api } from '../api';
+import { api, mediaUrl } from '../api';
 import { GestureDetailModal } from '../components/GestureDetailModal';
 
 const DEFAULT_CATEGORIES = [
@@ -273,7 +273,7 @@ export function DictionaryPage({ onPracticeGesture }) {
                 <div className="relative h-40 bg-slate-100">
                   {g.image_url ? (
                     <img
-                      src={g.image_url}
+                      src={mediaUrl(g.image_url)}
                       alt={g.display_name}
                       loading="lazy"
                       className="h-full w-full object-contain p-2 transition group-hover:scale-105"

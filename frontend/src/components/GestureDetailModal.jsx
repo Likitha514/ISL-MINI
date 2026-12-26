@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { speakText } from '../utils/speech';
+import { mediaUrl } from '../api';
 
 export function GestureDetailModal({ gesture, onClose, onPractice }) {
   const [showAltImage, setShowAltImage] = useState(false);
@@ -24,7 +25,7 @@ export function GestureDetailModal({ gesture, onClose, onPractice }) {
 
   if (!gesture) return null;
 
-  const activeImg = showAltImage && gesture.alt_image_url ? gesture.alt_image_url : gesture.image_url;
+  const activeImg = mediaUrl(showAltImage && gesture.alt_image_url ? gesture.alt_image_url : gesture.image_url);
   const tr = gesture.translations || {};
 
   return (
@@ -74,8 +75,8 @@ export function GestureDetailModal({ gesture, onClose, onPractice }) {
             {gesture.video_url ? (
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950">
                 <video
-                  src={gesture.video_url}
-                  poster={gesture.image_url || undefined}
+                  src={mediaUrl(gesture.video_url)}
+                  poster={mediaUrl(gesture.image_url) || undefined}
                   controls
                   autoPlay
                   loop
@@ -126,7 +127,7 @@ export function GestureDetailModal({ gesture, onClose, onPractice }) {
             {gesture.video_url && gesture.image_url && (
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
                 <div className="mb-1 text-[11px] font-semibold text-slate-500">Reference Photo / Poster</div>
-                <img src={gesture.image_url} alt={`${gesture.display_name} reference`} className="h-32 w-full rounded object-contain" />
+                <img src={mediaUrl(gesture.image_url)} alt={`${gesture.display_name} reference`} className="h-32 w-full rounded object-contain" />
               </div>
             )}
           </div>

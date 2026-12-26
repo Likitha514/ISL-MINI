@@ -12,7 +12,7 @@ import {
   Volume2,
   XCircle,
 } from 'lucide-react';
-import { api } from '../api';
+import { api, mediaUrl } from '../api';
 import { speakText } from '../utils/speech';
 
 const MASTERY_STORAGE_KEY = 'isl_learning_mastery_v1';
@@ -334,8 +334,8 @@ export function LearningCentrePage({ initialPracticeGesture = null, onClearIniti
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
                 <video
                   key={currentItem.video_url}
-                  src={currentItem.video_url}
-                  poster={currentItem.image_url || undefined}
+                  src={mediaUrl(currentItem.video_url)}
+                  poster={mediaUrl(currentItem.image_url) || undefined}
                   controls
                   autoPlay
                   loop
@@ -347,7 +347,7 @@ export function LearningCentrePage({ initialPracticeGesture = null, onClearIniti
             ) : currentItem.image_url ? (
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3">
                 <img
-                  src={currentItem.alt_image_url || currentItem.image_url}
+                  src={mediaUrl(currentItem.alt_image_url || currentItem.image_url)}
                   alt={currentItem.display_name}
                   className="h-64 w-full object-contain"
                 />
@@ -581,7 +581,7 @@ export function LearningCentrePage({ initialPracticeGesture = null, onClearIniti
                   </div>
                   <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-4">
                     <img
-                      src={q.target.alt_image_url || q.target.image_url}
+                      src={mediaUrl(q.target.alt_image_url || q.target.image_url)}
                       alt="Identify this ISL sign"
                       className="mx-auto h-56 object-contain"
                     />

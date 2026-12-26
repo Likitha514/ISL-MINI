@@ -15,7 +15,7 @@ import {
   Trash2,
   Volume2,
 } from 'lucide-react';
-import { api } from '../api';
+import { api, mediaUrl } from '../api';
 import { getLanguageOptions, speakText } from '../utils/speech';
 
 const LANG_OPTIONS = getLanguageOptions();
@@ -570,8 +570,8 @@ export function CommunicationPage({
                   <div className="overflow-hidden rounded-2xl bg-slate-950">
                     <video
                       key={`${activeStep.token}-${playingIdx}`}
-                      src={activeStep.video_url}
-                      poster={activeStep.image_url || undefined}
+                      src={mediaUrl(activeStep.video_url)}
+                      poster={mediaUrl(activeStep.image_url) || undefined}
                       controls
                       autoPlay
                       muted
@@ -595,7 +595,7 @@ export function CommunicationPage({
                       {activeStep.letters.map((ltr, idx) => (
                         <div key={idx} className="w-20 rounded-xl border border-slate-200 bg-white p-1.5 text-center shadow-sm">
                           <img
-                            src={ltr.alt_image_url || ltr.image_url}
+                            src={mediaUrl(ltr.alt_image_url || ltr.image_url)}
                             alt={ltr.letter}
                             className="h-16 w-full object-contain"
                           />
@@ -606,7 +606,7 @@ export function CommunicationPage({
                   </div>
                 ) : activeStep.image_url ? (
                   <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                    <img src={activeStep.image_url} alt={activeStep.display_name} className="mx-auto h-56 object-contain" />
+                    <img src={mediaUrl(activeStep.image_url)} alt={activeStep.display_name} className="mx-auto h-56 object-contain" />
                   </div>
                 ) : (
                   <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-600">
